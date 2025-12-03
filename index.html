@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TV Retailer POS – Web</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark">JVN</span>
+          <span class="brand-text">Cable Vision POS</span>
+        </div>
+        <div class="header-actions">
+          <span id="userRoleBadge" class="badge badge-muted">Signed out</span>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm" hidden>Logout</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <!-- Login panel -->
+        <section id="loginView" class="panel panel-centered">
+          <h1 class="panel-title">Sign in to POS</h1>
+          <p class="panel-subtitle">
+            Use your store credentials to access billing workspace.
+          </p>
+          <form id="loginForm" class="form">
+            <label class="field">
+              <span class="field-label">Username</span>
+              <input id="usernameInput" class="input" type="text" required />
+            </label>
+            <label class="field">
+              <span class="field-label">Password</span>
+              <input id="passwordInput" class="input" type="password" required />
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">
+              Sign in
+            </button>
+          </form>
+        </section>
+
+        <!-- Billing workspace -->
+        <section id="billingView" class="panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Billing Workspace</h2>
+              <p class="panel-subtitle">
+                Lookup customer, build cart, generate invoice and capture payment.
+              </p>
+            </div>
+            <div class="inline-field">
+              <span class="field-label">Customer ID / Phone</span>
+              <input
+                id="customerInput"
+                class="input input-sm"
+                type="text"
+                placeholder="Walk-in if empty"
+              />
+            </div>
+          </div>
+
+          <div class="layout-two-column">
+            <!-- Catalog -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Catalog</h3>
+                <span id="catalogStatus" class="badge badge-muted">Loading…</span>
+              </div>
+              <div id="catalogGrid" class="catalog-grid"></div>
+            </div>
+
+            <!-- Cart & actions -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Cart</h3>
+                <span id="cartCount" class="badge badge-muted">0 items</span>
+              </div>
+              <div id="cartList" class="cart-list empty">
+                <p class="empty-text">No items yet. Select products from catalog.</p>
+              </div>
+              <div class="cart-footer">
+                <div class="totals">
+                  <div class="totals-row">
+                    <span>Subtotal</span>
+                    <span id="subtotalValue">₹0</span>
+                  </div>
+                  <div class="totals-row">
+                    <span>Estimated tax (18%)</span>
+                    <span id="taxValue">₹0</span>
+                  </div>
+                  <div class="totals-row totals-row-strong">
+                    <span>Total</span>
+                    <span id="totalValue">₹0</span>
+                  </div>
+                </div>
+                <button id="invoiceBtn" class="btn btn-primary btn-block" disabled>
+                  Generate Invoice
+                </button>
+              </div>
+              <div class="helper-text">
+                <span id="statusMessage"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>TV Retailer Billing POS Web · Demo UI</span>
+        <span id="connectionStatus" class="badge badge-success">Online</span>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
+
